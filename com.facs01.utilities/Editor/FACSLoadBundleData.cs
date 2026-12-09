@@ -127,10 +127,28 @@ namespace FACS01.Utilities
                 return System.IO.Path.GetFileName(assetNames[assetIndex]);
             }
             
+            // The one-click world launcher is intentionally separate from the
+            // original additive loader and only handles local scene bundles.
+            internal bool CanPlayWorld => isSceneBundle && loadedAssetBundle &&
+                loadingAsset == -1 && process == null &&
+                !string.IsNullOrWhiteSpace(lastBundleSource) &&
+                !IsURL(lastBundleSource) && System.IO.File.Exists(lastBundleSource);
+
+            internal void PlayWorld(int i)
+            {
+                if (CanPlayWorld && i >= 0 && i < assetNames.Length)
+                    FACSWorldPlayLauncher.Queue(lastBundleSource, assetNames[i]);
+            }
+
             internal bool ToggleAsset(int i)
             {
                 if (loadingAsset == -1)
                 {
+                    if (!Application.isPlaying && CanPlayWorld)
+                    {
+                        PlayWorld(i);
+                        return false;
+                    }
                     loadingAsset = i;
                     if (isSceneBundle)
                     {
