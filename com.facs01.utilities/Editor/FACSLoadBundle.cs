@@ -15,6 +15,7 @@ namespace FACS01.Utilities
         private static Vector2 scrollView;
         private static List<FACSLoadBundleData.LoadBundleEntry> LoadBundleEntries => FACSLoadBundleData.instance.LoadBundleEntries;
         private static readonly List<FACSLoadBundleData.LoadBundleEntry> ProcessingBundleEntries = new();
+        internal static bool HasPendingProcesses => ProcessingBundleEntries.Count != 0;
         internal static FACSLoadBundle instance;
         private static bool preventSelection = false;
 
@@ -41,7 +42,7 @@ namespace FACS01.Utilities
             EditorGUILayout.LabelField($"<color=cyan><b>FACS Load Bundle</b></color>\n\n" +
                 $"Playtest Assets and Scenes from Asset Bundles!\n\n" +
                 $"Put the bundle's file path or URL into Bundle Source, click the number to the left and it will be loaded into memory.\n" +
-                $"Double click an Asset/Scene to load it from it's bundle.\n\n" +
+                $"Double click an Asset/Scene to load it from it's bundle. In Edit Mode, local scene bundles launch Play Mode and replace the current scene.\n\n" +
                 $"For Assets, you can do Drag & Drop them and temporarily add them to other assets and scenes.\n", FacsGUIStyles.Helpbox);
 
             DisplayProgressBars();
@@ -177,6 +178,11 @@ namespace FACS01.Utilities
                                             break;
                                     }
                                 }
+                            }
+                            if (entry.CanPlayWorld && !EditorApplication.isPlayingOrWillChangePlaymode)
+                            {
+                                using (new EditorGUI.DisabledScope(HasPendingProcesses || FACSWorldPlayLauncher.IsQueued))
+                                    if (GUILayout.Button("Play World", GUILayout.Width(85))) entry.PlayWorld(j);
                             }
                             if (icon?.image != null) EditorGUI.LabelField(rect, icon, FacsGUIStyles.Label);
                             if (entry.editingDisplayName == -1 && GUILayout.Button(GUITools.EditIcon, GUILayout.ExpandWidth(false))) entry.editingDisplayName = j;
