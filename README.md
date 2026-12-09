@@ -1,5 +1,22 @@
 # FACS Utilities
 
+## Legacy World Player — v0.2 (experimental fork)
+
+This fork adds **Play World** to FACS Load Bundle: select a local scene AssetBundle in Edit Mode, enter Play Mode automatically, and replace the bootstrap scene with the selected world. The optional CyanEmu 0.3.10 bridge defers world initialization until the scene is ready while preserving early SDK2 event hooks.
+
+Tested in Unity 2022.3 with SDK2 and a legacy Windows world built with Unity 2017.4. The test confirmed scene replacement, original spawn selection, local player registration, respawn, interactions, stations, pickups and teleport triggers. Other worlds, SDK3 simulation and repeated play sessions have not been qualified.
+
+- [Installation and compatibility guide (English)](docs/LEGACY_WORLD_PLAYER.md)
+- [Russian guide](docs/LEGACY_WORLD_PLAYER-RU.md)
+- [CyanEmu bridge installer](tools/apply_patch.py)
+
+Use only local bundles you have permission to access. The fork contains no VRChat SDK binaries, CyanEmu distribution, credentials, or world files. No VRChat login is needed for local playtesting.
+
+The original FACS Utilities project is by [FACS01](https://github.com/FACS01-01/FACS_Utilities), licensed under OSL-3.0. CyanEmu is a separate project by [CyanLaser and contributors](https://github.com/CyanLaser/CyanEmu), licensed under MIT.
+
+---
+
+
 [![](https://img.shields.io/github/downloads/FACS01-01/FACS_Utilities/total.svg)](https://github.com/FACS01-01/FACS_Utilities/releases)
 [![](https://img.shields.io/github/v/release/FACS01-01/FACS_Utilities)](https://github.com/FACS01-01/FACS_Utilities/releases/latest)
 [![](https://img.shields.io/github/downloads/FACS01-01/FACS_Utilities/latest/total.svg)](https://github.com/FACS01-01/FACS_Utilities/releases/latest)
